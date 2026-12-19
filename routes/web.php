@@ -18,3 +18,6 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+Route::middleware('auth')->group(function () {
+    Route::resource('bahan', \App\Http\Controllers\BahanController::class)->except('show');
+});

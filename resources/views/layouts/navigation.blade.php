@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('bahan.index')" :active="request()->routeIs('bahan.*')">
                     {{ __('Bahan') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('pelanggan.index')" :active="request()->routeIs('pelanggan.*')">
+                     {{ __('Pelanggan') }}
+                    </x-nav-link>
                 </div>
             </div>
 

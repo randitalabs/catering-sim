@@ -21,4 +21,5 @@ require __DIR__.'/auth.php';
 Route::middleware('auth')->group(function () {
     Route::resource('bahan', \App\Http\Controllers\BahanController::class)->except('show');
         Route::resource('pelanggan', \App\Http\Controllers\PelangganController::class)->except('show');
+        Route::resource('menu', \App\Http\Controllers\MenuController::class)->except('show');
 });

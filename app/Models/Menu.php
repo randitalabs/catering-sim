@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
-    //
+    protected $fillable = ['nama', 'deskripsi', 'harga_jual'];
+
+    public function reseps()
+    {
+        return $this->hasMany(Resep::class);
+    }
 }

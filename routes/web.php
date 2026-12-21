@@ -9,7 +9,11 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $omzet = \App\Models\Pesanan::sum('total');
+    $hpp = \App\Models\Pesanan::sum('total_hpp');
+    $margin = \App\Models\Pesanan::sum('margin');
+    $jumlah = \App\Models\Pesanan::count();
+    return view('dashboard', compact('omzet', 'hpp', 'margin', 'jumlah'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

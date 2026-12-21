@@ -24,6 +24,12 @@
                     <x-nav-link :href="route('menu.index')" :active="request()->routeIs('menu.*')">
     {{ __('Menu') }}
 </x-nav-link>
+<x-nav-link :href="route('stok-masuk.index')" :active="request()->routeIs('stok-masuk.*')">
+    {{ __('Stok Masuk') }}
+</x-nav-link>
+<x-nav-link :href="route('pesanan.index')" :active="request()->routeIs('pesanan.*')">
+    {{ __('Pesanan') }}
+</x-nav-link>
                 </div>
             </div>
 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PesananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,4 +24,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('pelanggan', \App\Http\Controllers\PelangganController::class)->except('show');
         Route::resource('menu', \App\Http\Controllers\MenuController::class)->except('show');
         Route::resource('stok-masuk', \App\Http\Controllers\StokMasukController::class)->only(['index', 'create', 'store', 'destroy']);
+        Route::resource('pesanan', PesananController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
+Route::patch('pesanan/{pesanan}/status', [PesananController::class, 'updateStatus'])->name('pesanan.status');
 });

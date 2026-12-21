@@ -12,4 +12,8 @@ class Menu extends Model
     {
         return $this->hasMany(Resep::class);
     }
+    public function getHppAttribute()
+{
+    return $this->reseps->sum(fn ($r) => $r->jumlah * $r->bahan->harga_satuan);
+}
 }
